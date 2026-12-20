@@ -1,0 +1,608 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BC20FED72047F66700DBAA42 /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC20FED62047F66700DBAA42 /* TabBarController.swift */; };
+		BC20FEDB2048F98A00DBAA42 /* TitleView.xib in Resources */ = {isa = PBXBuildFile; fileRef = BC20FEDA2048F98A00DBAA42 /* TitleView.xib */; };
+		BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC20FEDC2048F99E00DBAA42 /* TitleView.swift */; };
+		BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC85723E203E64ED004D700D /* AppDelegate.swift */; };
+		BC857241203E64ED004D700D /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857240203E64ED004D700D /* ViewController.swift */; };
+		BC857244203E64ED004D700D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC857242203E64ED004D700D /* Main.storyboard */; };
+		BC857247203E64ED004D700D /* kan.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = BC857245203E64ED004D700D /* kan.xcdatamodeld */; };
+		BC857249203E64ED004D700D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC857248203E64ED004D700D /* Assets.xcassets */; };
+		BC85724C203E64ED004D700D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC85724A203E64ED004D700D /* LaunchScreen.storyboard */; };
+		BC857257203E64ED004D700D /* kanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857256203E64ED004D700D /* kanTests.swift */; };
+		BC857262203E64ED004D700D /* kanUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857261203E64ED004D700D /* kanUITests.swift */; };
+		BC857270203E6502004D700D /* MainData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC85726F203E6502004D700D /* MainData.swift */; };
+		BC857272203E9708004D700D /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857271203E9708004D700D /* MainView.swift */; };
+		BC857274203EA7F7004D700D /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857273203EA7F7004D700D /* ListViewController.swift */; };
+		BC857276203EAC68004D700D /* CustomTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857275203EAC68004D700D /* CustomTableViewCell.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BC857253203E64ED004D700D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC857233203E64ED004D700D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC85723A203E64ED004D700D;
+			remoteInfo = kan;
+		};
+		BC85725E203E64ED004D700D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC857233203E64ED004D700D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC85723A203E64ED004D700D;
+			remoteInfo = kan;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BC20FED62047F66700DBAA42 /* TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
+		BC20FEDA2048F98A00DBAA42 /* TitleView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TitleView.xib; sourceTree = "<group>"; };
+		BC20FEDC2048F99E00DBAA42 /* TitleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		BC85723B203E64ED004D700D /* kan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = kan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC85723E203E64ED004D700D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		BC857240203E64ED004D700D /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		BC857243203E64ED004D700D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		BC857246203E64ED004D700D /* kan.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = kan.xcdatamodel; sourceTree = "<group>"; };
+		BC857248203E64ED004D700D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC85724B203E64ED004D700D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		BC85724D203E64ED004D700D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BC857252203E64ED004D700D /* kanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC857256203E64ED004D700D /* kanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kanTests.swift; sourceTree = "<group>"; };
+		BC857258203E64ED004D700D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BC85725D203E64ED004D700D /* kanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC857261203E64ED004D700D /* kanUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kanUITests.swift; sourceTree = "<group>"; };
+		BC857263203E64ED004D700D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BC85726F203E6502004D700D /* MainData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainData.swift; sourceTree = "<group>"; };
+		BC857271203E9708004D700D /* MainView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		BC857273203EA7F7004D700D /* ListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
+		BC857275203EAC68004D700D /* CustomTableViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomTableViewCell.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BC857238203E64ED004D700D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC85724F203E64ED004D700D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC85725A203E64ED004D700D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BC857232203E64ED004D700D = {
+			isa = PBXGroup;
+			children = (
+				BC85723D203E64ED004D700D /* kan */,
+				BC857255203E64ED004D700D /* kanTests */,
+				BC857260203E64ED004D700D /* kanUITests */,
+				BC85723C203E64ED004D700D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BC85723C203E64ED004D700D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC85723B203E64ED004D700D /* kan.app */,
+				BC857252203E64ED004D700D /* kanTests.xctest */,
+				BC85725D203E64ED004D700D /* kanUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BC85723D203E64ED004D700D /* kan */ = {
+			isa = PBXGroup;
+			children = (
+				BC85723E203E64ED004D700D /* AppDelegate.swift */,
+				BC857240203E64ED004D700D /* ViewController.swift */,
+				BC857273203EA7F7004D700D /* ListViewController.swift */,
+				BC857275203EAC68004D700D /* CustomTableViewCell.swift */,
+				BC857271203E9708004D700D /* MainView.swift */,
+				BC85726F203E6502004D700D /* MainData.swift */,
+				BC857242203E64ED004D700D /* Main.storyboard */,
+				BC20FED62047F66700DBAA42 /* TabBarController.swift */,
+				BC20FEDA2048F98A00DBAA42 /* TitleView.xib */,
+				BC20FEDC2048F99E00DBAA42 /* TitleView.swift */,
+				BC857248203E64ED004D700D /* Assets.xcassets */,
+				BC85724A203E64ED004D700D /* LaunchScreen.storyboard */,
+				BC85724D203E64ED004D700D /* Info.plist */,
+				BC857245203E64ED004D700D /* kan.xcdatamodeld */,
+			);
+			path = kan;
+			sourceTree = "<group>";
+		};
+		BC857255203E64ED004D700D /* kanTests */ = {
+			isa = PBXGroup;
+			children = (
+				BC857256203E64ED004D700D /* kanTests.swift */,
+				BC857258203E64ED004D700D /* Info.plist */,
+			);
+			path = kanTests;
+			sourceTree = "<group>";
+		};
+		BC857260203E64ED004D700D /* kanUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BC857261203E64ED004D700D /* kanUITests.swift */,
+				BC857263203E64ED004D700D /* Info.plist */,
+			);
+			path = kanUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BC85723A203E64ED004D700D /* kan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC857266203E64ED004D700D /* Build configuration list for PBXNativeTarget "kan" */;
+			buildPhases = (
+				BC857237203E64ED004D700D /* Sources */,
+				BC857238203E64ED004D700D /* Frameworks */,
+				BC857239203E64ED004D700D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = kan;
+			productName = kan;
+			productReference = BC85723B203E64ED004D700D /* kan.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BC857251203E64ED004D700D /* kanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC857269203E64ED004D700D /* Build configuration list for PBXNativeTarget "kanTests" */;
+			buildPhases = (
+				BC85724E203E64ED004D700D /* Sources */,
+				BC85724F203E64ED004D700D /* Frameworks */,
+				BC857250203E64ED004D700D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BC857254203E64ED004D700D /* PBXTargetDependency */,
+			);
+			name = kanTests;
+			productName = kanTests;
+			productReference = BC857252203E64ED004D700D /* kanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BC85725C203E64ED004D700D /* kanUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC85726C203E64ED004D700D /* Build configuration list for PBXNativeTarget "kanUITests" */;
+			buildPhases = (
+				BC857259203E64ED004D700D /* Sources */,
+				BC85725A203E64ED004D700D /* Frameworks */,
+				BC85725B203E64ED004D700D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BC85725F203E64ED004D700D /* PBXTargetDependency */,
+			);
+			name = kanUITests;
+			productName = kanUITests;
+			productReference = BC85725D203E64ED004D700D /* kanUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BC857233203E64ED004D700D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0820;
+				LastUpgradeCheck = 1320;
+				ORGANIZATIONNAME = "上山 新二";
+				TargetAttributes = {
+					BC85723A203E64ED004D700D = {
+						CreatedOnToolsVersion = 8.2.1;
+						DevelopmentTeam = 4369PZZFAM;
+						LastSwiftMigration = 1320;
+						ProvisioningStyle = Automatic;
+					};
+					BC857251203E64ED004D700D = {
+						CreatedOnToolsVersion = 8.2.1;
+						LastSwiftMigration = 1320;
+						ProvisioningStyle = Automatic;
+						TestTargetID = BC85723A203E64ED004D700D;
+					};
+					BC85725C203E64ED004D700D = {
+						CreatedOnToolsVersion = 8.2.1;
+						LastSwiftMigration = 1320;
+						ProvisioningStyle = Automatic;
+						TestTargetID = BC85723A203E64ED004D700D;
+					};
+				};
+			};
+			buildConfigurationList = BC857236203E64ED004D700D /* Build configuration list for PBXProject "kan" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BC857232203E64ED004D700D;
+			productRefGroup = BC85723C203E64ED004D700D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BC85723A203E64ED004D700D /* kan */,
+				BC857251203E64ED004D700D /* kanTests */,
+				BC85725C203E64ED004D700D /* kanUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BC857239203E64ED004D700D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC85724C203E64ED004D700D /* LaunchScreen.storyboard in Resources */,
+				BC857249203E64ED004D700D /* Assets.xcassets in Resources */,
+				BC857244203E64ED004D700D /* Main.storyboard in Resources */,
+				BC20FEDB2048F98A00DBAA42 /* TitleView.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC857250203E64ED004D700D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC85725B203E64ED004D700D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC857237203E64ED004D700D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC857270203E6502004D700D /* MainData.swift in Sources */,
+				BC20FED72047F66700DBAA42 /* TabBarController.swift in Sources */,
+				BC857241203E64ED004D700D /* ViewController.swift in Sources */,
+				BC857274203EA7F7004D700D /* ListViewController.swift in Sources */,
+				BC857276203EAC68004D700D /* CustomTableViewCell.swift in Sources */,
+				BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */,
+				BC857247203E64ED004D700D /* kan.xcdatamodeld in Sources */,
+				BC857272203E9708004D700D /* MainView.swift in Sources */,
+				BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC85724E203E64ED004D700D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC857257203E64ED004D700D /* kanTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC857259203E64ED004D700D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC857262203E64ED004D700D /* kanUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BC857254203E64ED004D700D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC85723A203E64ED004D700D /* kan */;
+			targetProxy = BC857253203E64ED004D700D /* PBXContainerItemProxy */;
+		};
+		BC85725F203E64ED004D700D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC85723A203E64ED004D700D /* kan */;
+			targetProxy = BC85725E203E64ED004D700D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		BC857242203E64ED004D700D /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BC857243203E64ED004D700D /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		BC85724A203E64ED004D700D /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BC85724B203E64ED004D700D /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		BC857264203E64ED004D700D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC857265203E64ED004D700D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BC857267203E64ED004D700D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = 4369PZZFAM;
+				INFOPLIST_FILE = kan/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BC857268203E64ED004D700D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = 4369PZZFAM;
+				INFOPLIST_FILE = kan/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BC85726A203E64ED004D700D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = kanTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kan.app/kan";
+			};
+			name = Debug;
+		};
+		BC85726B203E64ED004D700D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = kanTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kan.app/kan";
+			};
+			name = Release;
+		};
+		BC85726D203E64ED004D700D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				INFOPLIST_FILE = kanUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = kan;
+			};
+			name = Debug;
+		};
+		BC85726E203E64ED004D700D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				INFOPLIST_FILE = kanUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = On;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = kan;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BC857236203E64ED004D700D /* Build configuration list for PBXProject "kan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC857264203E64ED004D700D /* Debug */,
+				BC857265203E64ED004D700D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC857266203E64ED004D700D /* Build configuration list for PBXNativeTarget "kan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC857267203E64ED004D700D /* Debug */,
+				BC857268203E64ED004D700D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC857269203E64ED004D700D /* Build configuration list for PBXNativeTarget "kanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC85726A203E64ED004D700D /* Debug */,
+				BC85726B203E64ED004D700D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC85726C203E64ED004D700D /* Build configuration list for PBXNativeTarget "kanUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC85726D203E64ED004D700D /* Debug */,
+				BC85726E203E64ED004D700D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		BC857245203E64ED004D700D /* kan.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				BC857246203E64ED004D700D /* kan.xcdatamodel */,
+			);
+			currentVersion = BC857246203E64ED004D700D /* kan.xcdatamodel */;
+			path = kan.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = BC857233203E64ED004D700D /* Project object */;
+}
