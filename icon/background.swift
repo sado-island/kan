@@ -1,5 +1,6 @@
-// 画面用の絵を描く: swiftc icon/card.swift -o /tmp/card && /tmp/card 出力先.png [倍率(2か3)]
-// 花札の「松に鶴」をイメージした札。260x396ptで、札のまわりは影のために透明にしてある
+// 画面の背景画を描く: swiftc icon/background.swift -o /tmp/background && /tmp/background 出力先.png [倍率(2か3)]
+// 花札の「松に鶴」をイメージした絵。背景のグラデーションが透けるように地は透明にする
+// 画面の下端に合わせ、余った左右は切り落とすので、鶴と日輪は中央に置く
 import AppKit
 typealias F = CGFloat
 func P(_ a: F, _ b: F) -> CGPoint { CGPoint(x: a, y: b) }
@@ -8,10 +9,10 @@ struct Rng { var s: UInt64 = 7; mutating func f(_ a: F, _ b: F) -> F { s = s &* 
 var g = Rng(s: 700)
 let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
 func ctx(_ w: Int, _ h: Int) -> CGContext { let k = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: srgb, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!; k.setLineCap(.round); k.setLineJoin(.round); k.interpolationQuality = .high; return k }
-let W = F(260), H = F(396), scale = CommandLine.arguments.count > 2 ? F(Double(CommandLine.arguments[2])!) : 3
+let W = F(1176), H = F(480), scale = CommandLine.arguments.count > 2 ? F(Double(CommandLine.arguments[2])!) : 3
 let x = ctx(Int(W*scale), Int(H*scale))
 // 版の色。画面の藤色になじむ淡い色合いにする
-struct Ink { let red: UInt = 0xEDA9A0, sumi: UInt = 0x8C8596, paper: UInt = 0xF9F5FC, green: UInt = 0xB4D2BD, gold: UInt = 0xF5E8CB, beak: UInt = 0xF1E2BC, leg: UInt = 0xA9A2B2, sun: UInt = 0xF3BBB2, frame: UInt = 0xFFFFFF }
+struct Ink { let red: UInt = 0xEDA9A0, sumi: UInt = 0x8C8596, paper: UInt = 0xF9F5FC, green: UInt = 0xB4D2BD, gold: UInt = 0xF5E8CB, beak: UInt = 0xF1E2BC, leg: UInt = 0xA9A2B2, sun: UInt = 0xF3BBB2 }
 let k = Ink()
 func fill(_ p: CGPath, _ col: UInt, _ a: F = 1) { x.addPath(p); x.setFillColor(c(col, a)); x.fillPath() }
 func edge(_ p: CGPath, _ col: UInt, _ w: F) { x.addPath(p); x.setStrokeColor(c(col)); x.setLineWidth(w); x.strokePath() }
@@ -69,19 +70,14 @@ func fan(_ p: CGPoint, _ r: F) { let q = CGMutablePath(), n = 9
   for i in 0..<19 { let a = 0.1+F(i)/18*(.pi-0.2), o = r*0.2, e = r*(i%2 == 0 ? 0.93 : 0.8); line(P(p.x+cos(a)*o, p.y+sin(a)*o*0.86), P(p.x+cos(a)*e, p.y+sin(a)*e*0.86), r*0.05, k.green) }
   dot(P(p.x, p.y+r*0.05), r*0.13, k.red) }
 func fans(_ v: [(F, F, F)]) { for (a, b, r) in v.sorted(by: { $0.1 > $1.1 }) { fan(P(a, b), r) } }
-func hillP(_ y: F, _ amp: F, _ ph: F) -> CGPath { let q = CGMutablePath(); q.move(to: P(-20, -40)); for i in stride(from: F(-20), through: 1060, by: 10) { q.addLine(to: P(i, y+amp*sin(i/170+ph))) }; q.addLine(to: P(1060, -40)); q.closeSubpath(); return q }
-// 札
-func card(_ cx: F, _ cy: F, _ h: F, _ rot: F = 0, border: UInt, bg: UInt, _ f: () -> Void) { let w = h*0.63, s = h/820
-  x.saveGState(); x.translateBy(x: cx, y: cy); x.rotate(by: rot); let out = CGPath(roundedRect: CGRect(x: -w/2, y: -h/2, width: w, height: h), cornerWidth: 26*s, cornerHeight: 26*s, transform: nil)
-  x.saveGState(); x.setShadow(offset: CGSize(width: 0, height: -6), blur: 18, color: c(0x2A1B50, 0.35)); fill(out, border); x.restoreGState()
-  let i = CGPath(roundedRect: CGRect(x: -w/2+20*s, y: -h/2+20*s, width: w-40*s, height: h-40*s), cornerWidth: 12*s, cornerHeight: 12*s, transform: nil); x.addPath(i); x.clip(); fill(i, bg); x.translateBy(x: -w/2, y: -h/2); x.scaleBy(x: s, y: s); f(); x.restoreGState() }
+func hillP(_ y: F, _ amp: F, _ ph: F) -> CGPath { let q = CGMutablePath(); q.move(to: P(-20, -40)); for i in stride(from: F(-20), through: 2480, by: 10) { q.addLine(to: P(i, y+amp*sin(i/300+ph))) }; q.addLine(to: P(2480, -40)); q.closeSubpath(); return q }
 // 版画のかすれ
-func grain(_ n: Int = 2600) { x.saveGState(); x.setBlendMode(.sourceAtop); for _ in 0..<n { dot(P(g.f(274, 790), g.f(45, 865)), g.f(0.6, 2), g.f(0, 1) > 0.4 ? 0xFFF8E8 : k.sumi, g.f(0.06, 0.2)) }; x.restoreGState() }
+func grain(_ n: Int) { x.saveGState(); x.setBlendMode(.sourceAtop); for _ in 0..<n { dot(P(g.f(0, 2450), g.f(0, 1000)), g.f(0.6, 2), g.f(0, 1) > 0.4 ? 0xFFF8E8 : k.sumi, g.f(0.06, 0.2)) }; x.restoreGState() }
 
-// 札の中心(532, 455)が画像の中央に来るように合わせる
-let u = W*scale/576; x.scaleBy(x: u, y: u); x.translateBy(x: 288-532, y: H/W*288-455)
-card(532, 455, 820, border: k.frame, bg: k.paper) {
-  dot(P(350, 610), 118, k.sun); fill(hillP(150, 26, 1), k.gold); crane(266, 125, 0.71)
-  fans([(60, 60, 105), (200, 20, 100), (330, 40, 100), (460, 70, 110), (480, 190, 80)]) }
-grain(1100)
+// 高さを1000とした座標で描き、背景らしく全体を薄める
+x.scaleBy(x: H*scale/1000, y: H*scale/1000); x.setAlpha(0.6); x.beginTransparencyLayer(auxiliaryInfo: nil)
+dot(P(1430, 690), 165, k.sun); fill(hillP(262, 26, 3.4), k.gold); crane(1180, 232, 0.88)
+var pines: [(F, F, F)] = []
+for (y, r, dx) in [(F(150), F(120), F(0)), (55, 135, 110), (-35, 140, 20)] { for i in -1..<12 { let a = F(i)*222+dx+g.f(-22, 22); if y > 100 && a > 960 && a < 1420 { continue }; pines.append((a, y+g.f(-14, 14), r*g.f(0.88, 1.06))) } }
+fans(pines); grain(4000); x.endTransparencyLayer()
 try! NSBitmapImageRep(cgImage: x.makeImage()!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))

@@ -1,5 +1,5 @@
 // アイコンを描く: swiftc icon/draw.swift -o /tmp/draw && /tmp/draw 出力先.png
-// 画面用の札は card.swift で描く
+// 画面の背景画は background.swift で描く
 // 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴の横顔と文字を描く
 import AppKit
 let W = CGFloat(1024)

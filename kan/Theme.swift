@@ -90,7 +90,7 @@ class PaperCardView: CardView {
     
 }
 
-// 花札の「松に鶴」をイメージした札の絵。横向きのiPhoneのように高さが足りないときは隠す
+// 花札の「松に鶴」をイメージした背景画。横向きのiPhoneのように高さが足りないときは隠す
 class CraneView: UIImageView {
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
