@@ -14,7 +14,24 @@ class MainView: UIView {
     @IBOutlet weak var answerLabel: UILabel!
     @IBOutlet weak var tapAnywhereLabel: UILabel!
     
+    @IBOutlet weak var cardView: UIView!
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        kanjiLabel.font = Theme.mincho(88, bold: true)
+        kanjiLabel.textColor = Theme.ink
+        answerLabel.font = Theme.mincho(24)
+        answerLabel.textColor = Theme.accent
+        tapAnywhereLabel.font = Theme.mincho(16)
+        tapAnywhereLabel.textColor = Theme.subInk
+    }
+    
     func showData(kanji : String?, on : String?, kun : String?) {
+        
+        // 問題と答えをふわっと切り替える
+        if window != nil {
+            UIView.transition(with: cardView, duration: 0.2, options: [.transitionCrossDissolve, .allowUserInteraction], animations: nil)
+        }
         
         if (kanji != nil) {
             kanjiLabel.text = kanji

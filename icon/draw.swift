@@ -1,7 +1,8 @@
 // アイコンを描く: swiftc icon/draw.swift -o /tmp/draw && /tmp/draw 出力先.png
+// 画面用に鶴と松だけを背景なしで描く: /tmp/draw 出力先.png scene
 // 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴と松を描く。環は十二支の12区画
 import AppKit
-let W = CGFloat(1024)
+let W = CGFloat(1024), scene = CommandLine.arguments.count > 2
 func c(_ h: UInt, _ a: CGFloat = 1) -> CGColor { CGColor(srgbRed: CGFloat(h>>16&255)/255, green: CGFloat(h>>8&255)/255, blue: CGFloat(h&255)/255, alpha: a) }
 func P(_ a: CGFloat, _ b: CGFloat) -> CGPoint { CGPoint(x: a, y: b) }
 func mix(_ a: UInt, _ b: UInt, _ t: CGFloat) -> UInt {
@@ -12,7 +13,7 @@ func step(_ a: CGFloat, _ b: CGFloat, _ v: CGFloat) -> CGFloat { let t = min(1, 
 func near(_ p: CGPoint, _ cx: CGFloat, _ cy: CGFloat, _ rx: CGFloat, _ ry: CGFloat) -> CGFloat { 1 - step(0.2, 1, hypot((p.x-cx)/rx, (p.y-cy)/ry)) }
 struct Rng { var s: UInt64 = 20; mutating func f(_ a: CGFloat, _ b: CGFloat) -> CGFloat { s = s &* 6364136223846793005 &+ 1442695040888963407; return a + (b-a) * CGFloat(s >> 40) / CGFloat(1 << 24) } }
 var g = Rng()
-let x = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+let x = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: (scene ? CGImageAlphaInfo.premultipliedLast : .noneSkipLast).rawValue)!
 x.setLineCap(.round); x.setLineJoin(.round)
 
 func line(_ a: CGPoint, _ b: CGPoint, _ q: CGPoint, _ w: CGFloat, _ col: CGColor) {
@@ -26,6 +27,7 @@ func fur(_ path: CGPath, _ n: Int, _ len: CGFloat, tone: (CGPoint) -> UInt, flow
     let a = flow(p) + g.f(-0.16, 0.16), edge = !path.contains(P(p.x + cos(a)*len, p.y + sin(a)*len)), l = len * (edge ? g.f(0.3, 0.6) : g.f(0.6, 1.2)), q = g.f(-1, 1), t = tone(p)
     line(p, P(p.x + cos(a)*l, p.y + sin(a)*l), P(p.x + cos(a+0.18)*l*0.5, p.y + sin(a+0.18)*l*0.5), g.f(1.2, 2.6), c(q > 0 ? mix(t, 0xFFFFFF, q*0.35) : mix(t, 0x3A4650, -q*0.22), 0.6)) } }
 
+if !scene {
 // 地色
 x.drawLinearGradient(CGGradient(colorsSpace: nil, colors: [c(0xD6C8F0), c(0x8675C4)] as CFArray, locations: [0, 1])!, start: P(0, W), end: P(W, 0), options: [])
 // 十二支の環。文字の後ろは途切れさせる
@@ -39,6 +41,7 @@ func glyph(_ s: String, _ cx: CGFloat, _ cy: CGFloat) {
   let l = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: NSFont(name: "HiraMinProN-W6", size: 290)!, .foregroundColor: NSColor.white]))
   x.textPosition = .zero; let b = CTLineGetImageBounds(l, x); x.textPosition = P(cx - b.midX, cy - b.midY); CTLineDraw(l, x) }
 glyph("干", 800, 827); glyph("支", 800, 537)
+}
 
 x.saveGState(); x.translateBy(x: -24, y: 0)  // 鶴を文字から離す
 // 脚
@@ -123,4 +126,5 @@ func pine(_ p: CGPoint, _ r: CGFloat, _ turn: CGFloat) {
   for i in 0..<5 { let a = turn + CGFloat(i-2)*0.5; dot(P(p.x + cos(a)*9, p.y + sin(a)*9), 8, c(i % 2 == 0 ? 0x9A6B3E : 0xB98A55)) } }
 pine(P(610, 86), 118, 1.75); pine(P(170, 60), 128, 1.75); pine(P(860, 140), 160, 1.65)
 
-try! NSBitmapImageRep(cgImage: x.makeImage()!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+let image = scene ? x.makeImage()!.cropping(to: CGRect(x: 40, y: 134, width: 984, height: 870))! : x.makeImage()!
+try! NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))

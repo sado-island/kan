@@ -33,7 +33,7 @@ class TitleView: UIView {
         
         let title = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
         let text = NSMutableAttributedString(string: title, attributes: [
-            .font: UIFont(name: "HiraMinProN-W6", size: 24) ?? UIFont.boldSystemFont(ofSize: 24),
+            .font: UIFont(name: "HiraginoSans-W3", size: 24) ?? UIFont.systemFont(ofSize: 24),
             .foregroundColor: UIColor.white])
         // 字間を空ける。最後の文字に付けると中央からずれるので除く
         text.addAttribute(.kern, value: 10, range: NSRange(location: 0, length: max(0, text.length - 1)))

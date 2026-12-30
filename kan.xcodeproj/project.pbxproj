@@ -10,6 +10,7 @@
 		BC20FED72047F66700DBAA42 /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC20FED62047F66700DBAA42 /* TabBarController.swift */; };
 		BC20FEDB2048F98A00DBAA42 /* TitleView.xib in Resources */ = {isa = PBXBuildFile; fileRef = BC20FEDA2048F98A00DBAA42 /* TitleView.xib */; };
 		BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC20FEDC2048F99E00DBAA42 /* TitleView.swift */; };
+		BC7E3E022F00000100DBAA42 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7E3E012F00000100DBAA42 /* Theme.swift */; };
 		BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC85723E203E64ED004D700D /* AppDelegate.swift */; };
 		BC857241203E64ED004D700D /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857240203E64ED004D700D /* ViewController.swift */; };
 		BC857244203E64ED004D700D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC857242203E64ED004D700D /* Main.storyboard */; };
@@ -45,6 +46,7 @@
 		BC20FED62047F66700DBAA42 /* TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
 		BC20FEDA2048F98A00DBAA42 /* TitleView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TitleView.xib; sourceTree = "<group>"; };
 		BC20FEDC2048F99E00DBAA42 /* TitleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		BC7E3E012F00000100DBAA42 /* Theme.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		BC85723B203E64ED004D700D /* kan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = kan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC85723E203E64ED004D700D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		BC857240203E64ED004D700D /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -123,6 +125,7 @@
 				BC20FED62047F66700DBAA42 /* TabBarController.swift */,
 				BC20FEDA2048F98A00DBAA42 /* TitleView.xib */,
 				BC20FEDC2048F99E00DBAA42 /* TitleView.swift */,
+				BC7E3E012F00000100DBAA42 /* Theme.swift */,
 				BC857248203E64ED004D700D /* Assets.xcassets */,
 				BC85724A203E64ED004D700D /* LaunchScreen.storyboard */,
 				BC85724D203E64ED004D700D /* Info.plist */,
@@ -294,6 +297,7 @@
 				BC857274203EA7F7004D700D /* ListViewController.swift in Sources */,
 				BC857276203EAC68004D700D /* CustomTableViewCell.swift in Sources */,
 				BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */,
+				BC7E3E022F00000100DBAA42 /* Theme.swift in Sources */,
 				BC857247203E64ED004D700D /* kan.xcdatamodeld in Sources */,
 				BC857272203E9708004D700D /* MainView.swift in Sources */,
 				BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */,
