@@ -46,6 +46,7 @@ class TabBarController: UITabBarController {
         // "cell"は、干支・十干・十二支で別のデザインにするかもしれないので分けておく
         kanshiListViewController.listData = data.kanshi
         kanshiListViewController.cellIdentifier = "cell"
+        kanshiListViewController.showsYearsOnTap = true
         
         kanListViewController.listData = data.kan
         kanListViewController.cellIdentifier = "cell"

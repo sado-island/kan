@@ -26,6 +26,18 @@ class CustomTableViewCell: UITableViewCell {
         }
     }
     
+    var isTappable = false {
+        didSet {
+            accessibilityTraits = isTappable ? .button : .none
+        }
+    }
+    
+    // 押している間だけ色を付ける
+    override func setHighlighted(_ highlighted: Bool, animated: Bool) {
+        super.setHighlighted(highlighted, animated: animated)
+        card.backgroundColor = highlighted && isTappable ? Theme.border : .white
+    }
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         selectionStyle = .none

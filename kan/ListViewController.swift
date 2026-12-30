@@ -14,6 +14,7 @@ class ListViewController: UIViewController, UITableViewDataSource, UITableViewDe
     
     var listData : Array<MainData.ResultData>! = nil
     var cellIdentifier : String! = nil
+    var showsYearsOnTap = false  // 行をタップしたら該当する和暦の年を表示する(干支の一覧用)
     
     private var hasScrolledToThisYear = false
     
@@ -67,8 +68,17 @@ class ListViewController: UIViewController, UITableViewDataSource, UITableViewDe
         newCell.setLabels(kanji: listData[indexPath.row].kanji,
                           on: listData[indexPath.row].on,
                           kun: listData[indexPath.row].kun)
+        newCell.isTappable = showsYearsOnTap
         newCell.isThisYear = indexPath.row == thisYearRow
         return newCell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: false)
+        guard showsYearsOnTap, presentedViewController == nil else { return }
+        let popup = YearsPopupViewController(kanshi: listData[indexPath.row],
+                                             years: MainData.years(kanshiIndex: indexPath.row))
+        present(popup, animated: true)
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

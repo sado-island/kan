@@ -90,6 +90,11 @@ class MainData {
         return kanshiIndex(year: thisYear)
     }
     
+    // その干支に当たる天正10年(1582年)から今年までの西暦。先の元号は分からないので未来は含めない
+    static func years(kanshiIndex index : Int) -> [Int] {
+        return (1582...max(1582, thisYear)).filter { kanshiIndex(year: $0) == index }
+    }
+    
     // 問題を今年の干支にする
     func setThisYear() {
         let index = MainData.thisYearIndex
