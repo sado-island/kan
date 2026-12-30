@@ -15,6 +15,16 @@ class CustomTableViewCell: UITableViewCell {
     @IBOutlet weak var kunLabel: UILabel!
     
     private let card = UIView()
+    private let badge = UILabel()
+    
+    // 今年の干支の行を、朱色の枠と「今年」のバッジで示す
+    var isThisYear = false {
+        didSet {
+            badge.isHidden = !isThisYear
+            card.layer.borderWidth = isThisYear ? 2 : 1
+            card.layer.borderColor = (isThisYear ? Theme.vermilion : Theme.border).cgColor
+        }
+    }
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -30,16 +40,29 @@ class CustomTableViewCell: UITableViewCell {
         // 1行ごとの角丸のカード
         card.backgroundColor = .white
         card.layer.cornerRadius = 14
-        card.layer.borderWidth = 1
-        card.layer.borderColor = Theme.border.cgColor
         card.translatesAutoresizingMaskIntoConstraints = false
         contentView.insertSubview(card, at: 0)
+        
+        badge.text = "今年"
+        badge.font = UIFont.boldSystemFont(ofSize: 11)
+        badge.textColor = .white
+        badge.textAlignment = .center
+        badge.backgroundColor = Theme.vermilion
+        badge.layer.cornerRadius = 9
+        badge.clipsToBounds = true
+        badge.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(badge)
         
         NSLayoutConstraint.activate([
             card.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 4),
             card.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4),
             card.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            card.trailingAnchor.constraint(equalTo: contentView.trailingAnchor)])
+            card.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            badge.topAnchor.constraint(equalTo: contentView.topAnchor),
+            badge.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -14),
+            badge.widthAnchor.constraint(equalToConstant: 40),
+            badge.heightAnchor.constraint(equalToConstant: 18)])
+        isThisYear = false
     }
     
     override func setSelected(_ selected: Bool, animated: Bool) {

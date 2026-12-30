@@ -11,6 +11,7 @@ enum Theme {
     static let accent = UIColor(red: 0x6A/255, green: 0x4F/255, blue: 0xB8/255, alpha: 1)
     static let ink = UIColor(red: 0x2E/255, green: 0x27/255, blue: 0x42/255, alpha: 1)
     static let subInk = UIColor(red: 0x6E/255, green: 0x66/255, blue: 0x85/255, alpha: 1)
+    static let vermilion = UIColor(red: 0xD9/255, green: 0x3E/255, blue: 0x2E/255, alpha: 1)
     static let border = UIColor(red: 0xDD/255, green: 0xD5/255, blue: 0xF0/255, alpha: 1)
     
     static func mincho(_ size: CGFloat, bold: Bool = false) -> UIFont {

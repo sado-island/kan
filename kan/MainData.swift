@@ -76,6 +76,20 @@ class MainData {
                kun : MainData.shis[shiIndex].kun)
     }
 
+    // 西暦の年の干支が、allKanshi()の何番目か(西暦4年が甲子)
+    static func kanshiIndex(year: Int) -> Int {
+        return ((year - 4) % 60 + 60) % 60
+    }
+    
+    // 今年の西暦。端末の暦が和暦でも西暦で数える
+    static var thisYear : Int {
+        return Calendar(identifier: .gregorian).component(.year, from: Date())
+    }
+    
+    static var thisYearIndex : Int {
+        return kanshiIndex(year: thisYear)
+    }
+    
     static func allKanshi() -> (kan:Array<ResultData>, shi:Array<ResultData>, kanshi:Array<ResultData>) {
         
         var kanshi : Array<ResultData> = []

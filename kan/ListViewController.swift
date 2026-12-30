@@ -14,6 +14,13 @@ class ListViewController: UIViewController, UITableViewDataSource, UITableViewDe
     
     var listData : Array<MainData.ResultData>! = nil
     var cellIdentifier : String! = nil
+    
+    private var hasScrolledToThisYear = false
+    
+    // 今年の行。干支(60)・十干(10)・十二支(12)のどれも、60年周期の番号を件数で割った余りになる
+    private var thisYearRow : Int {
+        return MainData.thisYearIndex % listData.count
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -24,6 +31,29 @@ class ListViewController: UIViewController, UITableViewDataSource, UITableViewDe
         tableView.separatorStyle = .none
         tableView.rowHeight = 60
         tableView.contentInset = UIEdgeInsets(top: 10, left: 0, bottom: 10, right: 0)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(dateDidChange),
+                                               name: UIApplication.significantTimeChangeNotification, object: nil)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tableView.reloadData()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // 最初に開いたときだけ、今年の行を中央に出す
+        if !hasScrolledToThisYear, tableView.bounds.height > 0 {
+            hasScrolledToThisYear = true
+            tableView.layoutIfNeeded()
+            tableView.scrollToRow(at: IndexPath(row: thisYearRow, section: 0), at: .middle, animated: false)
+        }
+    }
+    
+    // 開いたまま年が変わったとき
+    @objc private func dateDidChange() {
+        tableView.reloadData()
     }
 
     override func didReceiveMemoryWarning() {
@@ -37,6 +67,7 @@ class ListViewController: UIViewController, UITableViewDataSource, UITableViewDe
         newCell.setLabels(kanji: listData[indexPath.row].kanji,
                           on: listData[indexPath.row].on,
                           kun: listData[indexPath.row].kun)
+        newCell.isThisYear = indexPath.row == thisYearRow
         return newCell
     }
     
