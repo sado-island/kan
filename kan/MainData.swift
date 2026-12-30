@@ -79,7 +79,7 @@ class MainData {
     static func allKanshi() -> (kan:Array<ResultData>, shi:Array<ResultData>, kanshi:Array<ResultData>) {
         
         var kanshi : Array<ResultData> = []
-        for i in 0..<MainData.numOfKan*MainData.numOfShi { // 60
+        for i in 0..<60 { // 10と12の最小公倍数
             let kanTuple = MainData.kans[i % numOfKan]
             let shiTuple = MainData.shis[i % numOfShi]
             let kanshiTuple = (kanji : kanTuple.kanji + shiTuple.kanji,
