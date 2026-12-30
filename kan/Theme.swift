@@ -19,7 +19,7 @@ enum Theme {
     }
 }
 
-// 淡い藤色の地に、十二支の環をうっすら描いた背景
+// 淡い藤色のグラデーションの背景
 class BackdropView: UIView {
     
     override func awakeFromNib() {
@@ -35,17 +35,6 @@ class BackdropView: UIView {
                       UIColor(red: 0xE0/255, green: 0xD7/255, blue: 0xF2/255, alpha: 1).cgColor]
         if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 1]) {
             context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: bounds.maxX, y: bounds.maxY), options: [])
-        }
-        
-        let radius = min(bounds.width, bounds.height) * 0.46
-        let center = CGPoint(x: bounds.width * 0.2, y: bounds.height * 0.72)
-        let step = CGFloat.pi / 6
-        UIColor(white: 1, alpha: 0.5).setStroke()
-        for i in 0..<12 {
-            let start = CGFloat(i) * step + 0.015
-            let path = UIBezierPath(arcCenter: center, radius: radius, startAngle: start, endAngle: start + step - 0.03, clockwise: true)
-            path.lineWidth = radius * 0.13
-            path.stroke()
         }
     }
     

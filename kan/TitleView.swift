@@ -54,7 +54,7 @@ class TitleView: UIView {
 
 }
 
-// アプリアイコンに合わせた藤色の地に、十二支の環を描く
+// アプリアイコンに合わせた藤色の地
 private class TitleBackgroundView: UIView {
     
     override init(frame: CGRect) {
@@ -83,20 +83,6 @@ private class TitleBackgroundView: UIView {
                       UIColor(red: 0x55/255, green: 0x3E/255, blue: 0x9A/255, alpha: 1).cgColor]
         if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 1]) {
             context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: bounds.maxX, y: bounds.maxY), options: [])
-        }
-        
-        // 右端から下へはみ出す環。1区画だけ朱色にする
-        let center = CGPoint(x: bounds.maxX - 56, y: bounds.maxY + 14)
-        let step = CGFloat.pi / 6
-        for i in 0..<12 {
-            let isMarked = i == 7
-            let start = CGFloat(i) * step + 0.025
-            let path = UIBezierPath(arcCenter: center, radius: isMarked ? 67 : 64,
-                                    startAngle: start, endAngle: start + step - 0.05, clockwise: true)
-            path.lineWidth = isMarked ? 16 : 10
-            let color = isMarked ? UIColor(red: 0xF0/255, green: 0x5A/255, blue: 0x48/255, alpha: 1) : UIColor(white: 1, alpha: 0.24)
-            color.setStroke()
-            path.stroke()
         }
     }
     
