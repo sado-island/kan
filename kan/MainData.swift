@@ -90,6 +90,13 @@ class MainData {
         return kanshiIndex(year: thisYear)
     }
     
+    // 問題を今年の干支にする
+    func setThisYear() {
+        let index = MainData.thisYearIndex
+        kan = MainData.kans[index % MainData.numOfKan]
+        shi = MainData.shis[index % MainData.numOfShi]
+    }
+    
     static func allKanshi() -> (kan:Array<ResultData>, shi:Array<ResultData>, kanshi:Array<ResultData>) {
         
         var kanshi : Array<ResultData> = []

@@ -26,7 +26,15 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        data.refresh()
+        showThisYear()
+        NotificationCenter.default.addObserver(self, selector: #selector(showThisYear),
+                                               name: UIApplication.willEnterForegroundNotification, object: nil)
+    }
+    
+    // 起動時とフォアグラウンドに戻った時は、今年の干支を問題にする
+    @objc private func showThisYear() {
+        data.setThisYear()
+        state = .STATE_Q
         mainView.showData(kanji: data.kanshi.kanji, on: nil, kun: nil)
     }
     
