@@ -16,6 +16,15 @@ class TabBarController: UITabBarController {
         case SHI = 3
     }
 
+    // 上部のバーが濃い色なので、時刻や電池の表示を白にする
+    override var childForStatusBarStyle: UIViewController? {
+        return nil
+    }
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return .lightContent
+    }
+
     override func viewDidLoad() {
         
         super.viewDidLoad()

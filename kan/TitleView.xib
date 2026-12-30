@@ -19,20 +19,6 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QrF-vL-X1Z">
-                    <rect key="frame" x="0.0" y="666" width="375" height="1"/>
-                    <color key="backgroundColor" red="0.69803921568627447" green="0.69803921568627447" blue="0.69803921568627447" alpha="1" colorSpace="calibratedRGB"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="0.29999999999999999" id="eXZ-9x-sgW"/>
-                    </constraints>
-                </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aJR-qi-sDQ">
-                    <rect key="frame" x="0.0" y="0.0" width="375" height="1"/>
-                    <color key="backgroundColor" red="0.69803921568627447" green="0.69803921568627447" blue="0.69803921568627447" alpha="1" colorSpace="calibratedRGB"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="0.29999999999999999" id="FZS-Nk-Yoq"/>
-                    </constraints>
-                </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1GU-P5-V3T">
                     <rect key="frame" x="169" y="325.5" width="37" height="18"/>
                     <attributedString key="attributedText">
@@ -46,16 +32,10 @@
                     <nil key="highlightedColor"/>
                 </label>
             </subviews>
-            <color key="backgroundColor" red="0.97647058823529409" green="0.97647058823529409" blue="0.97647058823529409" alpha="1" colorSpace="calibratedRGB"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
             <constraints>
-                <constraint firstAttribute="bottom" secondItem="QrF-vL-X1Z" secondAttribute="bottom" id="LvV-6f-SMo"/>
-                <constraint firstAttribute="trailing" secondItem="aJR-qi-sDQ" secondAttribute="trailing" id="M7p-za-XC0"/>
-                <constraint firstItem="aJR-qi-sDQ" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="PRU-y8-dgK"/>
-                <constraint firstItem="aJR-qi-sDQ" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="Sfh-65-NlO"/>
-                <constraint firstItem="QrF-vL-X1Z" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="Uvt-D8-YkE"/>
                 <constraint firstItem="1GU-P5-V3T" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="ZaN-Ke-xca"/>
                 <constraint firstItem="1GU-P5-V3T" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="eww-yC-uNT"/>
-                <constraint firstAttribute="trailing" secondItem="QrF-vL-X1Z" secondAttribute="trailing" id="j6J-2U-8Zl"/>
             </constraints>
         </view>
     </objects>
