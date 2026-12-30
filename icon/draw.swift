@@ -1,8 +1,8 @@
 // アイコンを描く: swiftc icon/draw.swift -o /tmp/draw && /tmp/draw 出力先.png
-// 画面用に鶴と松だけを背景なしで描く: /tmp/draw 出力先.png scene
-// 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴を描く。アイコンは横顔と文字、画面用は全身と松
+// 画面用の札は card.swift で描く
+// 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴の横顔と文字を描く
 import AppKit
-let W = CGFloat(1024), scene = CommandLine.arguments.count > 2
+let W = CGFloat(1024)
 func c(_ h: UInt, _ a: CGFloat = 1) -> CGColor { CGColor(srgbRed: CGFloat(h>>16&255)/255, green: CGFloat(h>>8&255)/255, blue: CGFloat(h&255)/255, alpha: a) }
 func P(_ a: CGFloat, _ b: CGFloat) -> CGPoint { CGPoint(x: a, y: b) }
 func mix(_ a: UInt, _ b: UInt, _ t: CGFloat) -> UInt {
@@ -13,7 +13,7 @@ func step(_ a: CGFloat, _ b: CGFloat, _ v: CGFloat) -> CGFloat { let t = min(1, 
 func near(_ p: CGPoint, _ cx: CGFloat, _ cy: CGFloat, _ rx: CGFloat, _ ry: CGFloat) -> CGFloat { 1 - step(0.2, 1, hypot((p.x-cx)/rx, (p.y-cy)/ry)) }
 struct Rng { var s: UInt64 = 20; mutating func f(_ a: CGFloat, _ b: CGFloat) -> CGFloat { s = s &* 6364136223846793005 &+ 1442695040888963407; return a + (b-a) * CGFloat(s >> 40) / CGFloat(1 << 24) } }
 var g = Rng()
-let x = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: (scene ? CGImageAlphaInfo.premultipliedLast : .noneSkipLast).rawValue)!
+let x = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
 x.setLineCap(.round); x.setLineJoin(.round)
 
 func line(_ a: CGPoint, _ b: CGPoint, _ q: CGPoint, _ w: CGFloat, _ col: CGColor) {
@@ -27,7 +27,6 @@ func fur(_ path: CGPath, _ n: Int, _ len: CGFloat, tone: (CGPoint) -> UInt, flow
     let a = flow(p) + g.f(-0.16, 0.16), edge = !path.contains(P(p.x + cos(a)*len, p.y + sin(a)*len)), l = len * (edge ? g.f(0.3, 0.6) : g.f(0.6, 1.2)), q = g.f(-1, 1), t = tone(p)
     line(p, P(p.x + cos(a)*l, p.y + sin(a)*l), P(p.x + cos(a+0.18)*l*0.5, p.y + sin(a+0.18)*l*0.5), g.f(1.2, 2.6), c(q > 0 ? mix(t, 0xFFFFFF, q*0.35) : mix(t, 0x3A4650, -q*0.22), 0.6)) } }
 
-if !scene {
 // 地色
 x.drawLinearGradient(CGGradient(colorsSpace: nil, colors: [c(0xEDE5FB), c(0xBFAEEA)] as CFArray, locations: [0, 1])!, start: P(0, W), end: P(W, 0), options: [])
 // 文字
@@ -35,9 +34,8 @@ func glyph(_ s: String, _ cx: CGFloat, _ cy: CGFloat) {
   let l = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: NSFont(name: "HiraginoSans-W7", size: 300)!, .foregroundColor: NSColor(cgColor: c(0x4A3591))!]))
   x.textPosition = .zero; let b = CTLineGetImageBounds(l, x); x.textPosition = P(cx - b.midX, cy - b.midY); CTLineDraw(l, x) }
 glyph("干", 790, 800); glyph("支", 790, 488)
-}
 
-x.saveGState(); if !scene { x.translateBy(x: -72, y: -716); x.scaleBy(x: 1.65, y: 1.65) }  // アイコンは胸から上に寄る
+x.saveGState(); x.translateBy(x: -72, y: -716); x.scaleBy(x: 1.65, y: 1.65)  // アイコンは胸から上に寄る
 x.translateBy(x: -24, y: 0)
 // 脚
 for (top, knee, foot, col) in [(P(505, 330), P(528, 215), P(506, 124), UInt(0x39444B)), (P(440, 330), P(452, 205), P(432, 114), 0x56646C)] {
@@ -104,22 +102,5 @@ fill(crown, c(0xD9301F)); for _ in 0..<420 { let p = P(g.f(H.x-42, H.x+40), g.f(
 let e = P(H.x-6, H.y+6); dot(e, 13, c(0x0D0B09)); dot(e, 10.5, c(0x4A2C1A)); dot(e, 7.4, c(0x0C0907)); dot(P(e.x-3.5, e.y+4), 3, c(0xFFFFFF))
 x.restoreGState()
 
-if scene {
-// 松: 枝と、扇形に開く針葉
-let bough = CGMutablePath(); bough.move(to: P(1060, 300)); bough.addCurve(to: P(150, 72), control1: P(860, 120), control2: P(480, 150)); bough.addCurve(to: P(1060, 216), control1: P(480, 96), control2: P(860, 50)); bough.closeSubpath()
-x.saveGState(); x.addPath(bough); x.clip(); x.setFillColor(c(0x3B2A1C)); x.fill(bough.boundingBox)
-for _ in 0..<2600 { let p = P(g.f(150, 1040), g.f(50, 300)); if !bough.contains(p) { continue }
-  let up = !bough.contains(P(p.x, p.y+12)), l = g.f(8, 24); line(p, P(p.x+l, p.y+l*0.22), P(p.x+l*0.5, p.y+l*0.2), g.f(2, 4.4), c(up ? 0xA08060 : g.f(0, 1) > 0.5 ? 0x7A5C42 : 0x1C120A, 0.55)) }
-x.restoreGState()
-// 枝をつかむ指
-for (f, col) in [(P(482, 124), UInt(0x39444B)), (P(408, 114), 0x56646C)] { for d in [CGFloat(24), -40, -22, -3] {
-  line(f, P(f.x+d, f.y-22), P(f.x+d*1.05, f.y+3), 10, c(mix(col, 0x1C2226, d == -22 ? 0 : 0.2))); line(P(f.x+d, f.y-22), P(f.x+d+2, f.y-33), P(f.x+d-1, f.y-28), 5, c(0x15191C)) } }
-func pine(_ p: CGPoint, _ r: CGFloat, _ turn: CGFloat) {
-  for layer in 0..<3 { for i in 0..<46 { let t = CGFloat(i)/45, a = turn + (t-0.5) * 3.5 + g.f(-0.05, 0.05), l = r * (1 - CGFloat(layer)*0.17) * g.f(0.9, 1.04) * (0.8 + 0.2*sin(t * .pi))
-    let col = mix([0x1F4A2C, 0x3C7A3C, 0x76AD50][layer], 0xC4DC84, g.f(0, 0.22)); line(p, P(p.x + cos(a)*l, p.y + sin(a)*l), P(p.x + cos(a+0.08)*l*0.5, p.y + sin(a+0.08)*l*0.5), 4.6 - CGFloat(layer)*0.7, c(col)) } }
-  for i in 0..<5 { let a = turn + CGFloat(i-2)*0.5; dot(P(p.x + cos(a)*9, p.y + sin(a)*9), 8, c(i % 2 == 0 ? 0x9A6B3E : 0xB98A55)) } }
-pine(P(610, 86), 118, 1.75); pine(P(170, 60), 128, 1.75); pine(P(860, 140), 160, 1.65)
-}
-
-let image = scene ? x.makeImage()!.cropping(to: CGRect(x: 40, y: 134, width: 984, height: 870))! : x.makeImage()!
+let image = x.makeImage()!
 try! NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
