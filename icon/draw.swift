@@ -1,6 +1,6 @@
 // アイコンを描く: swiftc icon/draw.swift -o /tmp/draw && /tmp/draw 出力先.png
 // 画面用に鶴と松だけを背景なしで描く: /tmp/draw 出力先.png scene
-// 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴と松を描く。環は十二支の12区画
+// 「和暦西暦」のアイコンと同じ描き方で、丹頂鶴を描く。アイコンは横顔と文字、画面用は全身と松
 import AppKit
 let W = CGFloat(1024), scene = CommandLine.arguments.count > 2
 func c(_ h: UInt, _ a: CGFloat = 1) -> CGColor { CGColor(srgbRed: CGFloat(h>>16&255)/255, green: CGFloat(h>>8&255)/255, blue: CGFloat(h&255)/255, alpha: a) }
@@ -29,21 +29,16 @@ func fur(_ path: CGPath, _ n: Int, _ len: CGFloat, tone: (CGPoint) -> UInt, flow
 
 if !scene {
 // 地色
-x.drawLinearGradient(CGGradient(colorsSpace: nil, colors: [c(0xD6C8F0), c(0x8675C4)] as CFArray, locations: [0, 1])!, start: P(0, W), end: P(W, 0), options: [])
-// 十二支の環。文字の後ろは途切れさせる
-x.saveGState(); x.addRect(CGRect(x: 0, y: 0, width: W, height: W)); x.addRect(CGRect(x: 627, y: 380, width: 397, height: 604)); x.clip(using: .evenOdd); x.setLineCap(.butt)
-for i in 0..<12 { let on = i == 9, a0 = CGFloat.pi/2 - CGFloat(i)/12 * 2 * .pi - 0.013, a1 = a0 - 2 * .pi/12 + 0.026
-  x.setStrokeColor(on ? c(0xE8503F) : c(0xFAF5FF, 0.45)); x.setLineWidth(on ? 78 : 46)
-  x.addArc(center: P(W/2, W/2), radius: on ? 414 : 398, startAngle: a0, endAngle: a1, clockwise: true); x.strokePath() }
-x.restoreGState()
+x.drawLinearGradient(CGGradient(colorsSpace: nil, colors: [c(0xEDE5FB), c(0xBFAEEA)] as CFArray, locations: [0, 1])!, start: P(0, W), end: P(W, 0), options: [])
 // 文字
 func glyph(_ s: String, _ cx: CGFloat, _ cy: CGFloat) {
-  let l = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: NSFont(name: "HiraMinProN-W6", size: 290)!, .foregroundColor: NSColor.white]))
+  let l = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: NSFont(name: "HiraginoSans-W7", size: 300)!, .foregroundColor: NSColor(cgColor: c(0x4A3591))!]))
   x.textPosition = .zero; let b = CTLineGetImageBounds(l, x); x.textPosition = P(cx - b.midX, cy - b.midY); CTLineDraw(l, x) }
-glyph("干", 800, 827); glyph("支", 800, 537)
+glyph("干", 790, 800); glyph("支", 790, 488)
 }
 
-x.saveGState(); x.translateBy(x: -24, y: 0)  // 鶴を文字から離す
+x.saveGState(); if !scene { x.translateBy(x: -72, y: -716); x.scaleBy(x: 1.65, y: 1.65) }  // アイコンは胸から上に寄る
+x.translateBy(x: -24, y: 0)
 // 脚
 for (top, knee, foot, col) in [(P(505, 330), P(528, 215), P(506, 124), UInt(0x39444B)), (P(440, 330), P(452, 205), P(432, 114), 0x56646C)] {
   for (a, b, w) in [(top, knee, CGFloat(19)), (knee, foot, 14)] {
@@ -81,9 +76,8 @@ shade(body, white); fur(body, 9000, 24, tone: white, flow: bodyFlow)
 let neck = strip(0, 1, { _ in -1 }, { _ in 1 })
 let neckWhite: (CGPoint) -> UInt = { p in mix(0xF6F6F2, 0xFFFFFF, near(p, 330, 680, 80, 120)) }
 fill(neck, c(0xF6F6F2)); fur(neck, 5000, 16, tone: neckWhite, flow: neckFlow)
-let black = strip(0.27, 1, { _ in -1 }, { t in -1 + 2 * step(0.25, 0.5, t) * (1 - 0.42 * step(0.5, 0.9, t)) })
+let black = strip(0.27, 1, { t in 1 - 2 * step(0.25, 0.43, t) }, { t in 1 - 0.75 * step(0.70, 0.95, t) })
 fill(black, c(0x1E2226)); fur(black, 4200, 16, tone: { _ in 0x23282D }, flow: neckFlow)
-
 // 三列風切: 尾をおおって垂れる黒い羽
 for i in 0..<8 { let t = CGFloat(i)/7, s = P(490 + 10*t, 392 + 96*t), e = P(634 + 38*sin(t * .pi * 0.62), 236 + 112*t), m = P(618 + 18*t, 392 + 88*t)
   let f = CGMutablePath(); f.move(to: P(s.x, s.y-14)); f.addQuadCurve(to: e, control: P(m.x-22, m.y-26)); f.addQuadCurve(to: P(s.x, s.y+14), control: P(m.x+18, m.y+18)); f.closeSubpath()
@@ -97,20 +91,20 @@ let shoulder = CGMutablePath(); shoulder.move(to: P(330, 520)); shoulder.addCurv
 fill(shoulder, c(0xFAFAF7)); fur(shoulder, 3200, 24, tone: white, flow: bodyFlow)
 // 頭
 let H = P(284, 812)
-let bill = CGMutablePath(); bill.move(to: P(H.x-30, H.y+20)); bill.addQuadCurve(to: P(H.x-190, H.y-30), control: P(H.x-100, H.y+8)); bill.addQuadCurve(to: P(H.x-28, H.y-18), control: P(H.x-100, H.y-24)); bill.closeSubpath()
+let bill = CGMutablePath(); bill.move(to: P(H.x-30, H.y+20)); bill.addQuadCurve(to: P(H.x-184, H.y-32), control: P(H.x-105, H.y+10)); bill.addQuadCurve(to: P(H.x-180, H.y-41), control: P(H.x-193, H.y-40)); bill.addQuadCurve(to: P(H.x-26, H.y-27), control: P(H.x-100, H.y-36)); bill.closeSubpath()
 fill(bill, c(0xB9B58E)); x.saveGState(); x.addPath(bill); x.clip()
-let low = CGMutablePath(); low.move(to: P(H.x-20, H.y-1)); low.addLine(to: P(H.x-190, H.y-30)); low.addLine(to: P(H.x-20, H.y-50)); low.closeSubpath(); fill(low, c(0x85835F)); x.restoreGState()
-line(P(H.x-34, H.y), P(H.x-180, H.y-28), P(H.x-105, H.y-10), 2.4, c(0x4B4A34)); line(P(H.x-58, H.y+4), P(H.x-86, H.y-1), P(H.x-72, H.y+4), 4, c(0x4B4A34))
+let low = CGMutablePath(); low.move(to: P(H.x-20, H.y-1)); low.addLine(to: P(H.x-190, H.y-36)); low.addLine(to: P(H.x-190, H.y-60)); low.addLine(to: P(H.x-20, H.y-60)); low.closeSubpath(); fill(low, c(0x85835F)); x.restoreGState()
+line(P(H.x-34, H.y), P(H.x-178, H.y-34), P(H.x-105, H.y-12), 2.4, c(0x4B4A34)); line(P(H.x-58, H.y+4), P(H.x-86, H.y-1), P(H.x-72, H.y+4), 4, c(0x4B4A34))
 let head = CGMutablePath(); head.move(to: P(H.x-50, H.y+4)); head.addCurve(to: P(H.x+6, H.y+44), control1: P(H.x-42, H.y+30), control2: P(H.x-20, H.y+44)); head.addCurve(to: P(H.x+50, H.y-6), control1: P(H.x+36, H.y+44), control2: P(H.x+52, H.y+22))
 head.addCurve(to: P(H.x+8, H.y-44), control1: P(H.x+46, H.y-32), control2: P(H.x+30, H.y-44)); head.addCurve(to: P(H.x-50, H.y+4), control1: P(H.x-22, H.y-42), control2: P(H.x-46, H.y-20)); head.closeSubpath()
-let headTone: (CGPoint) -> UInt = { p in mix(0x23282D, 0xF8F8F4, step(-5, 5, (p.x-H.x-6) + (p.y-H.y)*0.25)) }
+let headTone: (CGPoint) -> UInt = { p in mix(0x23282D, 0xF8F8F4, min(step(-4, 4, p.x-H.x-7), step(-4, 4, p.y - (H.y+3-1.05*(p.x-H.x-7))))) }
 shade(head, headTone); fur(head, 2200, 11, tone: headTone, flow: { _ in -0.5 })
-let crown = CGMutablePath(); crown.move(to: P(H.x-42, H.y+20)); crown.addCurve(to: P(H.x+4, H.y+52), control1: P(H.x-34, H.y+42), control2: P(H.x-16, H.y+52)); crown.addCurve(to: P(H.x+40, H.y+28), control1: P(H.x+22, H.y+52), control2: P(H.x+36, H.y+42)); crown.addCurve(to: P(H.x-42, H.y+20), control1: P(H.x+14, H.y+24), control2: P(H.x-14, H.y+20)); crown.closeSubpath()
+let crown = CGMutablePath(); crown.move(to: P(H.x-27, H.y+32)); crown.addCurve(to: P(H.x+6, H.y+49), control1: P(H.x-20, H.y+43), control2: P(H.x-8, H.y+49)); crown.addCurve(to: P(H.x+37, H.y+30), control1: P(H.x+20, H.y+49), control2: P(H.x+31, H.y+42)); crown.addCurve(to: P(H.x-27, H.y+32), control1: P(H.x+18, H.y+24), control2: P(H.x-8, H.y+22)); crown.closeSubpath()
 fill(crown, c(0xD9301F)); for _ in 0..<420 { let p = P(g.f(H.x-42, H.x+40), g.f(H.y+18, H.y+52)); if crown.contains(p) { dot(p, g.f(1, 2.4), c(g.f(0, 1) > 0.5 ? 0xF4644C : 0xAE1D12, 0.8)) } }
-let e = P(H.x-6, H.y+6); dot(e, 13, c(0x0D0B09)); dot(e, 10.5, c(0x8A5A30)); dot(e, 7.4, c(0x0C0907)); dot(P(e.x-3.5, e.y+4), 3, c(0xFFFFFF))
-
+let e = P(H.x-6, H.y+6); dot(e, 13, c(0x0D0B09)); dot(e, 10.5, c(0x4A2C1A)); dot(e, 7.4, c(0x0C0907)); dot(P(e.x-3.5, e.y+4), 3, c(0xFFFFFF))
 x.restoreGState()
 
+if scene {
 // 松: 枝と、扇形に開く針葉
 let bough = CGMutablePath(); bough.move(to: P(1060, 300)); bough.addCurve(to: P(150, 72), control1: P(860, 120), control2: P(480, 150)); bough.addCurve(to: P(1060, 216), control1: P(480, 96), control2: P(860, 50)); bough.closeSubpath()
 x.saveGState(); x.addPath(bough); x.clip(); x.setFillColor(c(0x3B2A1C)); x.fill(bough.boundingBox)
@@ -125,6 +119,7 @@ func pine(_ p: CGPoint, _ r: CGFloat, _ turn: CGFloat) {
     let col = mix([0x1F4A2C, 0x3C7A3C, 0x76AD50][layer], 0xC4DC84, g.f(0, 0.22)); line(p, P(p.x + cos(a)*l, p.y + sin(a)*l), P(p.x + cos(a+0.08)*l*0.5, p.y + sin(a+0.08)*l*0.5), 4.6 - CGFloat(layer)*0.7, c(col)) } }
   for i in 0..<5 { let a = turn + CGFloat(i-2)*0.5; dot(P(p.x + cos(a)*9, p.y + sin(a)*9), 8, c(i % 2 == 0 ? 0x9A6B3E : 0xB98A55)) } }
 pine(P(610, 86), 118, 1.75); pine(P(170, 60), 128, 1.75); pine(P(860, 140), 160, 1.65)
+}
 
 let image = scene ? x.makeImage()!.cropping(to: CGRect(x: 40, y: 134, width: 984, height: 870))! : x.makeImage()!
 try! NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
