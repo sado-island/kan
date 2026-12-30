@@ -87,7 +87,7 @@
                             <outletCollection property="gestureRecognizers" destination="qvr-mi-HtR" appends="YES" id="c7O-nf-Cwe"/>
                         </connections>
                     </view>
-                    <tabBarItem key="tabBarItem" title="メイン" image="tabButtons" selectedImage="tabButtons" id="0ek-jp-1ms"/>
+                    <tabBarItem key="tabBarItem" title="メイン" image="tabMain" selectedImage="tabMain" id="0ek-jp-1ms"/>
                     <connections>
                         <outlet property="mainView" destination="8bC-Xf-vdC" id="Lup-4W-7iK"/>
                     </connections>
@@ -206,7 +206,7 @@
                             <constraint firstItem="vG5-22-mdD" firstAttribute="top" secondItem="li9-hd-BrV" secondAttribute="bottom" id="qL7-Oj-ApR"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="十干" image="tabButtons" selectedImage="tabButtons" id="iQy-aM-zj2"/>
+                    <tabBarItem key="tabBarItem" title="十干" image="tabKan" selectedImage="tabKan" id="iQy-aM-zj2"/>
                     <connections>
                         <outlet property="tableView" destination="vG5-22-mdD" id="SVf-2X-h0X"/>
                     </connections>
@@ -279,7 +279,7 @@
                             <constraint firstItem="BJg-hE-DWe" firstAttribute="leading" secondItem="9iN-42-QFB" secondAttribute="leading" id="uc3-sD-jNw"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="About" image="tabButtons" selectedImage="tabButtons" id="T4G-gF-szi"/>
+                    <tabBarItem key="tabBarItem" title="About" image="tabAbout" selectedImage="tabAbout" id="T4G-gF-szi"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vCx-XY-Age" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -390,7 +390,7 @@
                             <constraint firstItem="JLY-kK-11V" firstAttribute="top" secondItem="wWT-sE-6X6" secondAttribute="bottom" id="yW6-yK-E0y"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="干支" image="tabButtons" selectedImage="tabButtons" id="zO5-xV-mSP"/>
+                    <tabBarItem key="tabBarItem" title="干支" image="tabKanshi" selectedImage="tabKanshi" id="zO5-xV-mSP"/>
                     <connections>
                         <outlet property="tableView" destination="wWT-sE-6X6" id="SWk-Oe-CSi"/>
                     </connections>
@@ -504,7 +504,7 @@
                             <constraint firstAttribute="trailing" secondItem="Jam-NP-dlO" secondAttribute="trailing" id="yMx-YF-8Z2"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="十二支" image="tabButtons" selectedImage="tabButtons" id="3WE-lr-Ctg"/>
+                    <tabBarItem key="tabBarItem" title="十二支" image="tabShi" selectedImage="tabShi" id="3WE-lr-Ctg"/>
                     <connections>
                         <outlet property="tableView" destination="1wl-Kc-UBw" id="FbE-D7-83c"/>
                     </connections>
@@ -515,6 +515,10 @@
         </scene>
     </scenes>
     <resources>
-        <image name="tabButtons" width="30" height="30"/>
+        <image name="tabAbout" width="30" height="30"/>
+        <image name="tabKan" width="30" height="30"/>
+        <image name="tabKanshi" width="30" height="30"/>
+        <image name="tabMain" width="30" height="30"/>
+        <image name="tabShi" width="30" height="30"/>
     </resources>
 </document>

@@ -20,6 +20,9 @@ class TabBarController: UITabBarController {
         
         super.viewDidLoad()
         
+        // 選択中のタブの色(アイコンの藤色に合わせた紫)
+        tabBar.tintColor = UIColor(red: 0x6A/255, green: 0x4F/255, blue: 0xB8/255, alpha: 1)
+        
         let data = MainData.allKanshi()
 
         let kanshiIndex = VCIndexes.KANSHI.rawValue
