@@ -15,16 +15,13 @@ class MainData {
     
     fileprivate static let numOfKan = 10;
     fileprivate static let numOfShi = 12;
+    fileprivate static let numOfKanshi = 60; // 10と12の最小公倍数
     
-    fileprivate var kan : ResultData!
-    fileprivate var shi : ResultData!
+    // 問題の干支が、allKanshi()の何番目か
+    fileprivate var index = 0
     
     var kanshi : ResultData {
-        get {
-            return (kanji : kan.kanji + shi.kanji,
-                    on : kan.on + shi.on,
-                    kun :kan.kun + shi.kun)
-        }
+        return MainData.kanshi(at: index)
     }
     
     init() {
@@ -59,21 +56,27 @@ class MainData {
         (kanji : "亥", on : "がい", kun : "い"),
         ]
     
+    // 十干と十二支の音読みをつなげただけでは正しくならない干支の音読み
+    // 国立国会図書館「日本の暦」と国立天文台の六十干支の表による
+    fileprivate static let specialOns = [
+        "甲子" : "かっし・こうし",
+        "乙丑" : "いっちゅう",
+    ]
+    
+    // 六十干支のindex番目(0が甲子)
+    static func kanshi(at index : Int) -> ResultData {
+        let kan = kans[index % numOfKan]
+        let shi = shis[index % numOfShi]
+        let kanji = kan.kanji + shi.kanji
+        // 「乙」は、干支の中では「おつ」ではなく「いつ」と読む
+        let kanOn = kan.kanji == "乙" ? "いつ" : kan.on
+        return (kanji : kanji,
+                on : specialOns[kanji] ?? kanOn + shi.on,
+                kun : kan.kun + shi.kun)
+    }
+    
     func refresh() {
-        let kanIndex =  Int(arc4random_uniform(UInt32(MainData.numOfKan)))
-        var shiIndex : Int = 0
-        while (true) {
-            shiIndex = Int(arc4random_uniform(UInt32(MainData.numOfShi)))
-            if kanIndex % 2 == shiIndex % 2 {
-                break;
-            }
-        }
-        kan = (kanji : MainData.kans[kanIndex].kanji,
-               on : MainData.kans[kanIndex].on,
-               kun : MainData.kans[kanIndex].kun)
-        shi = (kanji : MainData.shis[shiIndex].kanji,
-               on : MainData.shis[shiIndex].on,
-               kun : MainData.shis[shiIndex].kun)
+        index = Int.random(in: 0..<MainData.numOfKanshi)
     }
 
     // 西暦の年の干支が、allKanshi()の何番目か(西暦4年が甲子)
@@ -81,9 +84,12 @@ class MainData {
         return ((year - 4) % 60 + 60) % 60
     }
     
+    // 現在の日時。テストで年を変えられるようにしてある
+    static var now : () -> Date = { Date() }
+    
     // 今年の西暦。端末の暦が和暦でも西暦で数える
     static var thisYear : Int {
-        return Calendar(identifier: .gregorian).component(.year, from: Date())
+        return Calendar(identifier: .gregorian).component(.year, from: now())
     }
     
     static var thisYearIndex : Int {
@@ -97,22 +103,11 @@ class MainData {
     
     // 問題を今年の干支にする
     func setThisYear() {
-        let index = MainData.thisYearIndex
-        kan = MainData.kans[index % MainData.numOfKan]
-        shi = MainData.shis[index % MainData.numOfShi]
+        index = MainData.thisYearIndex
     }
     
     static func allKanshi() -> (kan:Array<ResultData>, shi:Array<ResultData>, kanshi:Array<ResultData>) {
-        
-        var kanshi : Array<ResultData> = []
-        for i in 0..<60 { // 10と12の最小公倍数
-            let kanTuple = MainData.kans[i % numOfKan]
-            let shiTuple = MainData.shis[i % numOfShi]
-            let kanshiTuple = (kanji : kanTuple.kanji + shiTuple.kanji,
-                               on: kanTuple.on + shiTuple.on,
-                               kun: kanTuple.kun + shiTuple.kun)
-            kanshi.append(kanshiTuple)
-        }
+        let kanshi = (0..<numOfKanshi).map { MainData.kanshi(at: $0) }
         return (kan:kans, shi:shis, kanshi:kanshi)
     }
     

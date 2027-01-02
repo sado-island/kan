@@ -11,12 +11,12 @@
 		BC20FEDB2048F98A00DBAA42 /* TitleView.xib in Resources */ = {isa = PBXBuildFile; fileRef = BC20FEDA2048F98A00DBAA42 /* TitleView.xib */; };
 		BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC20FEDC2048F99E00DBAA42 /* TitleView.swift */; };
 		BC7E3E022F00000100DBAA42 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7E3E012F00000100DBAA42 /* Theme.swift */; };
+		BC7E3E082F00000100DBAA42 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7E3E072F00000100DBAA42 /* SceneDelegate.swift */; };
 		BC7E3E062F00000100DBAA42 /* Wareki.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7E3E052F00000100DBAA42 /* Wareki.swift */; };
 		BC7E3E042F00000100DBAA42 /* YearsPopupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7E3E032F00000100DBAA42 /* YearsPopupViewController.swift */; };
 		BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC85723E203E64ED004D700D /* AppDelegate.swift */; };
 		BC857241203E64ED004D700D /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857240203E64ED004D700D /* ViewController.swift */; };
 		BC857244203E64ED004D700D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC857242203E64ED004D700D /* Main.storyboard */; };
-		BC857247203E64ED004D700D /* kan.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = BC857245203E64ED004D700D /* kan.xcdatamodeld */; };
 		BC857249203E64ED004D700D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC857248203E64ED004D700D /* Assets.xcassets */; };
 		BC85724C203E64ED004D700D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BC85724A203E64ED004D700D /* LaunchScreen.storyboard */; };
 		BC857257203E64ED004D700D /* kanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC857256203E64ED004D700D /* kanTests.swift */; };
@@ -49,13 +49,13 @@
 		BC20FEDA2048F98A00DBAA42 /* TitleView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TitleView.xib; sourceTree = "<group>"; };
 		BC20FEDC2048F99E00DBAA42 /* TitleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
 		BC7E3E012F00000100DBAA42 /* Theme.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BC7E3E072F00000100DBAA42 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		BC7E3E052F00000100DBAA42 /* Wareki.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Wareki.swift; sourceTree = "<group>"; };
 		BC7E3E032F00000100DBAA42 /* YearsPopupViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = YearsPopupViewController.swift; sourceTree = "<group>"; };
 		BC85723B203E64ED004D700D /* kan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = kan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC85723E203E64ED004D700D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		BC857240203E64ED004D700D /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		BC857243203E64ED004D700D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		BC857246203E64ED004D700D /* kan.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = kan.xcdatamodel; sourceTree = "<group>"; };
 		BC857248203E64ED004D700D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC85724B203E64ED004D700D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		BC85724D203E64ED004D700D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -130,12 +130,12 @@
 				BC20FEDA2048F98A00DBAA42 /* TitleView.xib */,
 				BC20FEDC2048F99E00DBAA42 /* TitleView.swift */,
 				BC7E3E012F00000100DBAA42 /* Theme.swift */,
+				BC7E3E072F00000100DBAA42 /* SceneDelegate.swift */,
 				BC7E3E052F00000100DBAA42 /* Wareki.swift */,
 				BC7E3E032F00000100DBAA42 /* YearsPopupViewController.swift */,
 				BC857248203E64ED004D700D /* Assets.xcassets */,
 				BC85724A203E64ED004D700D /* LaunchScreen.storyboard */,
 				BC85724D203E64ED004D700D /* Info.plist */,
-				BC857245203E64ED004D700D /* kan.xcdatamodeld */,
 			);
 			path = kan;
 			sourceTree = "<group>";
@@ -304,9 +304,9 @@
 				BC857276203EAC68004D700D /* CustomTableViewCell.swift in Sources */,
 				BC20FEDD2048F99E00DBAA42 /* TitleView.swift in Sources */,
 				BC7E3E022F00000100DBAA42 /* Theme.swift in Sources */,
+				BC7E3E082F00000100DBAA42 /* SceneDelegate.swift in Sources */,
 				BC7E3E062F00000100DBAA42 /* Wareki.swift in Sources */,
 				BC7E3E042F00000100DBAA42 /* YearsPopupViewController.swift in Sources */,
-				BC857247203E64ED004D700D /* kan.xcdatamodeld in Sources */,
 				BC857272203E9708004D700D /* MainView.swift in Sources */,
 				BC85723F203E64ED004D700D /* AppDelegate.swift in Sources */,
 			);
@@ -510,6 +510,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				INFOPLIST_FILE = kanTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -525,6 +526,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				INFOPLIST_FILE = kanTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -539,6 +541,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				INFOPLIST_FILE = kanUITests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -553,6 +556,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				INFOPLIST_FILE = kanUITests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = kamiyama.kanUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -602,19 +606,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCVersionGroup section */
-		BC857245203E64ED004D700D /* kan.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				BC857246203E64ED004D700D /* kan.xcdatamodel */,
-			);
-			currentVersion = BC857246203E64ED004D700D /* kan.xcdatamodel */;
-			path = kan.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-/* End XCVersionGroup section */
 	};
 	rootObject = BC857233203E64ED004D700D /* Project object */;
 }

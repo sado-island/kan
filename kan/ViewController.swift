@@ -14,6 +14,7 @@ class ViewController: UIViewController {
     
     var state = State.STATE_Q
     let data = MainData()
+    private var shownYear = 0  // 最後に「今年の干支」を問題にした年
     
     enum State {
         case STATE_Q
@@ -27,12 +28,23 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         showThisYear()
-        NotificationCenter.default.addObserver(self, selector: #selector(showThisYear),
+        NotificationCenter.default.addObserver(self, selector: #selector(showThisYearIfYearChanged),
                                                name: UIApplication.willEnterForegroundNotification, object: nil)
+        // 開いたまま年が変わったとき
+        NotificationCenter.default.addObserver(self, selector: #selector(showThisYearIfYearChanged),
+                                               name: UIApplication.significantTimeChangeNotification, object: nil)
     }
     
-    // 起動時とフォアグラウンドに戻った時は、今年の干支を問題にする
-    @objc private func showThisYear() {
+    // 練習の続きのままにする。年が変わっていたら、新しい年の干支を問題にする
+    @objc private func showThisYearIfYearChanged() {
+        if shownYear != MainData.thisYear {
+            showThisYear()
+        }
+    }
+    
+    // 起動時は、今年の干支を問題にする
+    private func showThisYear() {
+        shownYear = MainData.thisYear
         data.setThisYear()
         state = .STATE_Q
         mainView.showData(kanji: data.kanshi.kanji, on: nil, kun: nil)

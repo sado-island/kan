@@ -22,6 +22,9 @@ class MainView: UIView {
         kanjiLabel.textColor = Theme.ink
         answerLabel.font = Theme.mincho(24)
         answerLabel.textColor = Theme.accent
+        // 甲子のように読みが長いときは、カードに収まるように縮める
+        answerLabel.adjustsFontSizeToFitWidth = true
+        answerLabel.minimumScaleFactor = 0.5
         tapAnywhereLabel.font = Theme.mincho(16)
         tapAnywhereLabel.textColor = Theme.subInk
     }
