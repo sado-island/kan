@@ -18,14 +18,10 @@ class MainData {
     fileprivate static let numOfKanshi = 60; // 10と12の最小公倍数
     
     // 問題の干支が、allKanshi()の何番目か
-    fileprivate var index = 0
+    fileprivate var index = Int.random(in: 0..<MainData.numOfKanshi)
     
     var kanshi : ResultData {
         return MainData.kanshi(at: index)
-    }
-    
-    init() {
-        self.refresh()
     }
     
     fileprivate static let kans = [
@@ -75,8 +71,9 @@ class MainData {
                 kun : kan.kun + shi.kun)
     }
     
+    // 次の問題にする。同じ干支が続くと進んでいないように見えるので、直前の干支は除く
     func refresh() {
-        index = Int.random(in: 0..<MainData.numOfKanshi)
+        index = (index + Int.random(in: 1..<MainData.numOfKanshi)) % MainData.numOfKanshi
     }
 
     // 西暦の年の干支が、allKanshi()の何番目か(西暦4年が甲子)

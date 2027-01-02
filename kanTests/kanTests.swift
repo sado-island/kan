@@ -118,6 +118,19 @@ class kanTests: XCTestCase {
         }
     }
     
+    // 直前と同じ干支は続かず、それ以外の59個はどれも出る
+    func testRefreshNeverRepeats() {
+        let data = MainData()
+        var seen = Set<String>()
+        for _ in 0..<5000 {
+            let previous = data.kanshi.kanji
+            data.refresh()
+            XCTAssertNotEqual(data.kanshi.kanji, previous)
+            seen.insert(data.kanshi.kanji)
+        }
+        XCTAssertEqual(seen.count, 60)
+    }
+    
     // MARK: - 練習画面
     
     private let notifications = [UIApplication.willEnterForegroundNotification,
